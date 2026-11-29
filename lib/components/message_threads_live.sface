@@ -262,7 +262,7 @@
                         {#elseif e(activity, :subject_id, nil) == current_user_id(@__context__)}
                           <span class="font-medium text-muted">{l("Me")}:</span>{" "}
                         {/if}
-                        {Text.text_only(
+                        {Text.markdown_to_text(
                           e(activity, :object, :post_content, :name, nil) ||
                             e(activity, :object, :post_content, :summary, nil) ||
                             e(activity, :object, :post_content, :html_body, nil)
