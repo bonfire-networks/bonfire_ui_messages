@@ -16,7 +16,11 @@ defmodule Bonfire.UI.Messages.MessagesListPreviewTest do
     {:ok, _} =
       Messages.send(
         a,
-        %{post_content: %{html_body: "Meet *tomorrow*, see [the list](https://example.local/list) qx81"}},
+        %{
+          post_content: %{
+            html_body: "Meet *tomorrow*, see [the list](https://example.local/list) qx81"
+          }
+        },
         b
       )
 
