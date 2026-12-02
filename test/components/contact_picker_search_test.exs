@@ -21,7 +21,7 @@ defmodule Bonfire.UI.Messages.ContactPickerSearchTest do
       |> Phoenix.Component.assign(:__context__, %{current_user: me})
 
     assert {:noreply, socket} =
-             Bonfire.UI.Messages.ContactPickerLive.handle_event(
+             Bonfire.UI.Me.ContactPickerLive.handle_event(
                "search_contacts",
                %{"search" => "findable"},
                socket
@@ -41,7 +41,7 @@ defmodule Bonfire.UI.Messages.ContactPickerSearchTest do
       |> Phoenix.Component.assign(:__context__, %{current_user: me})
 
     assert {:noreply, socket} =
-             Bonfire.UI.Messages.ContactPickerLive.handle_event(
+             Bonfire.UI.Me.ContactPickerLive.handle_event(
                "search_contacts",
                %{"search" => "f"},
                socket

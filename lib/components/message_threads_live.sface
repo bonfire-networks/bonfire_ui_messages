@@ -1,7 +1,8 @@
 <div class="flex-1 w-full">
   {#if @composing_new}
     {!-- Contact picker replaces thread list --}
-    <Bonfire.UI.Messages.ContactPickerLive
+    <StatefulComponent
+      module={maybe_component(Bonfire.UI.Me.ContactPickerLive, @__context__)}
       id="contact_picker"
       selected_recipients={@selected_recipients}
     />
