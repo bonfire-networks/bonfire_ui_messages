@@ -166,7 +166,9 @@
                       activity,
                       e(activity, :object, nil),
                       e(activity, :replied, :reply_to, nil)
-                    ], fallback_return: []) ++
+                    ],
+                    fallback_return: []
+                  ) ++
                     [
                       current_url: thread_permalink,
                       sort_by: :latest_reply,

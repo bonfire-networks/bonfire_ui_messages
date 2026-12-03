@@ -1,6 +1,5 @@
 defmodule Bonfire.UI.Messages.MessageThreadsLive do
   use Bonfire.UI.Common.Web, :stateless_component
-  alias Bonfire.Messages.LiveHandler
 
   prop parent_id, :string, default: nil
   prop threads, :any, default: nil
