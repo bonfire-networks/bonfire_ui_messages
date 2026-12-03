@@ -156,14 +156,17 @@
                   title_text={e(activity, :replied, :thread_named, :name, nil) ||
                     e(activity, :thread_participants_names, nil) ||
                     l("Conversation")}
-                  modal_assigns={Bonfire.UI.Social.ActivityLive.thread_preview_modal_assigns(
-                    tid,
-                    id(e(activity, :object, nil)),
-                    id(activity),
-                    activity,
-                    e(activity, :object, nil),
-                    e(activity, :replied, :reply_to, nil)
-                  ) ++
+                  modal_assigns={maybe_apply(
+                    Bonfire.UI.Social.ActivityLive,
+                    :thread_preview_modal_assigns,
+                    [
+                      tid,
+                      id(e(activity, :object, nil)),
+                      id(activity),
+                      activity,
+                      e(activity, :object, nil),
+                      e(activity, :replied, :reply_to, nil)
+                    ], fallback_return: []) ++
                     [
                       current_url: thread_permalink,
                       sort_by: :latest_reply,

@@ -60,40 +60,6 @@ defmodule Bonfire.Messages.LiveHandler do
     handle_event("load_more", attrs, socket)
   end
 
-  defp load_more_contacts(attrs, socket) do
-    # NOTE: When called via LiveHandler dispatch with target={@myself} on the ContactPickerLive
-    # component, the socket here IS the component's socket (has suggested_users assign)
-    current_user = current_user(socket)
-
-    if is_nil(current_user) do
-      {:noreply, socket}
-    else
-      pagination = input_to_atoms(attrs)
-
-      result =
-        Bonfire.Social.Graph.Follows.list_my_followed(current_user,
-          type: Bonfire.Data.Identity.User,
-          limit: 20,
-          pagination: pagination
-        )
-
-      new_edges =
-        result
-        |> e(:edges, result)
-        |> Enum.map(&e(&1, :edge, :object, nil))
-        |> Enum.reject(&is_nil/1)
-
-      current = e(assigns(socket), :suggested_users, %{edges: [], page_info: nil})
-
-      updated = %{
-        edges: e(current, :edges, []) ++ new_edges,
-        page_info: e(result, :page_info, nil)
-      }
-
-      {:noreply, assign(socket, suggested_users: updated)}
-    end
-  end
-
   def handle_event("search_threads", %{"search" => search_term}, socket) do
     search_term = String.trim(search_term)
     search_term = if search_term == "", do: nil, else: search_term
@@ -181,6 +147,40 @@ defmodule Bonfire.Messages.LiveHandler do
       |> Enum.uniq()
 
     {:noreply, assign(socket, to_circles: to_circles)}
+  end
+
+  defp load_more_contacts(attrs, socket) do
+    # NOTE: When called via LiveHandler dispatch with target={@myself} on the ContactPickerLive
+    # component, the socket here IS the component's socket (has suggested_users assign)
+    current_user = current_user(socket)
+
+    if is_nil(current_user) do
+      {:noreply, socket}
+    else
+      pagination = input_to_atoms(attrs)
+
+      result =
+        Bonfire.Social.Graph.Follows.list_my_followed(current_user,
+          type: Bonfire.Data.Identity.User,
+          limit: 20,
+          pagination: pagination
+        )
+
+      new_edges =
+        result
+        |> e(:edges, result)
+        |> Enum.map(&e(&1, :edge, :object, nil))
+        |> Enum.reject(&is_nil/1)
+
+      current = e(assigns(socket), :suggested_users, %{edges: [], page_info: nil})
+
+      updated = %{
+        edges: e(current, :edges, []) ++ new_edges,
+        page_info: e(result, :page_info, nil)
+      }
+
+      {:noreply, assign(socket, suggested_users: updated)}
+    end
   end
 
   @doc "Opens the portal SmartInput configured for DM composition with the given recipients."
