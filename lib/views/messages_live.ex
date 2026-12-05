@@ -168,7 +168,7 @@ defmodule Bonfire.UI.Messages.MessagesLive do
     filter_tab = determine_filter_tab(params, current_user)
 
     # Always reload threads when tab changes
-    threads = LiveHandler.list_threads(current_user, socket, tab: filter_tab)
+    threads = LiveHandler.list_threads(current_user, nil, tab: filter_tab)
 
     {
       :noreply,
@@ -229,7 +229,7 @@ defmodule Bonfire.UI.Messages.MessagesLive do
     current_user = current_user_required!(socket)
 
     # TODO: just add the new thread instead? but need to handle cases where it's a reply to an existing thread
-    threads = LiveHandler.list_threads(current_user, socket)
+    threads = LiveHandler.list_threads(current_user)
 
     {:noreply,
      socket
