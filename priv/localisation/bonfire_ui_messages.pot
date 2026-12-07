@@ -1,0 +1,173 @@
+#: lib/components/message_threads_live.sface:158
+#: lib/components/message_threads_live.sface:180
+#, elixir-autogen, elixir-format
+msgid "Conversation"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:49
+#, elixir-autogen, elixir-format
+msgid "Could not load more messages"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:254
+#, elixir-autogen, elixir-format
+msgid "Could not load more threads"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:393
+#: lib/live_handlers/messages_live_handler.ex:411
+#, elixir-autogen, elixir-format
+msgid "Could not send the message"
+msgstr ""
+
+#: lib/views/messages_live.ex:13
+#: lib/views/messages_live.ex:178
+#, elixir-autogen, elixir-format
+msgid "Direct Messages"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:312
+#, elixir-autogen, elixir-format
+msgid "Drop a line, write a direct message with other users in the fediverse."
+msgstr ""
+
+#: lib/components/message_threads_live.sface:77
+#, elixir-autogen, elixir-format
+msgid "Hidden"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:63
+#, elixir-autogen, elixir-format
+msgid "Inbox"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:265
+#: lib/components/message_threads_live.sface:269
+#, elixir-autogen, elixir-format
+msgid "Me"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:191
+#: lib/live_handlers/messages_live_handler.ex:208
+#, elixir-autogen, elixir-format
+msgid "Message"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:90
+#: lib/components/message_threads_live.sface:95
+#, elixir-autogen, elixir-format
+msgid "Message preferences"
+msgstr ""
+
+#: lib/views/messages_live.ex:55
+#: lib/views/messages_live.ex:129
+#: lib/views/messages_live.ex:129
+#, elixir-autogen, elixir-format
+msgid "Messages"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "New Message"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:15
+#: lib/components/new_dm_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "New message"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:294
+#, elixir-autogen, elixir-format
+msgid "No conversations match your search"
+msgstr ""
+
+#: lib/views/messages_live.ex:62
+#, elixir-autogen, elixir-format
+msgid "No messages"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:364
+#, elixir-autogen, elixir-format
+msgid "Note to self"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:25
+#, elixir-autogen, elixir-format
+msgid "Search messages"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:29
+#, elixir-autogen, elixir-format
+msgid "Search messages..."
+msgstr ""
+
+#: lib/views/messages_live.ex:63
+#, elixir-autogen, elixir-format
+msgid "Select a thread or start a new one..."
+msgstr ""
+
+#: lib/components/message_threads_live.sface:319
+#, elixir-autogen, elixir-format
+msgid "Send a message"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:422
+#: lib/live_handlers/messages_live_handler.ex:433
+#, elixir-autogen, elixir-format
+msgid "Sent!"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:242
+#, elixir-autogen, elixir-format
+msgid "Someone"
+msgstr ""
+
+#: lib/components/new_conversation_live.sface:39
+#, elixir-autogen, elixir-format
+msgid "Start a conversation with %{name}"
+msgstr ""
+
+#: lib/views/messages_live.ex:7
+#, elixir-autogen, elixir-format
+msgid "UI for messages"
+msgstr ""
+
+#: lib/views/messages_live.ex:138
+#, elixir-autogen, elixir-format
+msgid "User %{username} not found"
+msgstr ""
+
+#: lib/views/messages_live.ex:10
+#: lib/views/messages_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "User interface for writing and reading private messages."
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:21
+#: lib/live_handlers/messages_live_handler.ex:218
+#, elixir-autogen, elixir-format
+msgid "User not found"
+msgstr ""
+
+#: lib/components/widget_messages/widget_messages_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "View more"
+msgstr ""
+
+#: lib/components/message_threads_live.sface:310
+#, elixir-autogen, elixir-format
+msgid "Welcome to your inbox"
+msgstr ""
+
+#: lib/components/new_conversation_live.ex:15
+#: lib/components/new_conversation_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "someone"
+msgstr ""
+
+#: lib/live_handlers/messages_live_handler.ex:355
+#: lib/live_handlers/messages_live_handler.ex:355
+#, elixir-autogen, elixir-format
+msgid "someone else"
+msgstr ""
