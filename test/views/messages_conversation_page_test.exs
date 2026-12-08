@@ -88,7 +88,10 @@ defmodule Bonfire.UI.Messages.MessagesConversationPageTest do
       {:ok, message} =
         Messages.send(
           a,
-          %{post_content: %{html_body: "With a picture qx84"}, uploaded_media: [row]},
+          %{
+            post_content: %{html_body: ~s(<p>With a picture qx84<img src="#{origin}" alt=""/></p>)},
+            uploaded_media: [row]
+          },
           b
         )
 
@@ -96,8 +99,8 @@ defmodule Bonfire.UI.Messages.MessagesConversationPageTest do
       |> visit("/discussion/#{message.id}")
       |> wait_async()
       |> assert_has("main", text: "With a picture qx84")
-      # the page shows an image through its lazy loader, which holds the URL in `data-src` and sets the `<img src>` in the browser
-      |> assert_has("main [data-src='#{origin}']")
+      # the image the text places shows once, from its origin: as the body's own `<img src>`, or through the lazy loader, which holds the URL in `data-src` and sets the `<img src>` in the browser
+      |> assert_has("main [data-src='#{origin}'], main [src='#{origin}']", count: 1)
 
       assert {:ok, filled} = Bonfire.Files.cache_remote(row)
       stored_url = Bonfire.Common.Media.media_url(filled)
@@ -106,8 +109,10 @@ defmodule Bonfire.UI.Messages.MessagesConversationPageTest do
       conn(user: b, account: b.account)
       |> visit("/discussion/#{message.id}")
       |> wait_async()
-      |> assert_has("main [data-src='#{stored_url}']")
+      # once: placed from the stored file, not also listed as an attachment, and the origin is requested nowhere
+      |> assert_has("main [data-src='#{stored_url}'], main [src='#{stored_url}']", count: 1)
       |> refute_has("main [data-src='#{origin}']")
+      |> refute_has("main [src='#{origin}']")
     end
   end
 end
