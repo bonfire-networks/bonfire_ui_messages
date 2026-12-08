@@ -89,7 +89,9 @@ defmodule Bonfire.UI.Messages.MessagesConversationPageTest do
         Messages.send(
           a,
           %{
-            post_content: %{html_body: ~s(<p>With a picture qx84<img src="#{origin}" alt=""/></p>)},
+            post_content: %{
+              html_body: ~s(<p>With a picture qx84<img src="#{origin}" alt=""/></p>)
+            },
             uploaded_media: [row]
           },
           b
