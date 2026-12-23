@@ -100,6 +100,31 @@ defmodule Bonfire.UI.Messages.MessagesFlowTest do
     end
   end
 
+  describe "username route with several conversations" do
+    test "opens the one with the newest message", %{conn: conn, me: me, recipient: recipient} do
+      [oldest | _] =
+        for i <- 1..8 do
+          {:ok, message} =
+            Messages.send(me, %{post_content: %{html_body: "conversation #{i}"}}, recipient)
+
+          message
+        end
+
+      {:ok, reply} =
+        Messages.send(
+          recipient,
+          %{post_content: %{html_body: "a new reply"}, reply_to_id: oldest.id},
+          me
+        )
+
+      conn
+      |> visit("/messages/@#{e(recipient, :character, :username, nil)}")
+      |> wait_async()
+      # the discussion opens at the reply
+      |> assert_path("/discussion/#{oldest.id}/reply/1/#{reply.id}")
+    end
+  end
+
   # a message is read in its discussion, so every link to one, a push included, lands there
   describe "a message's own page" do
     test "a direct message's own path is its discussion page", %{me: me, recipient: recipient} do
