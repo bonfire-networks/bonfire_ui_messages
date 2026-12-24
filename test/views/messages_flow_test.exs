@@ -182,6 +182,12 @@ defmodule Bonfire.UI.Messages.MessagesFlowTest do
       me: me,
       recipient: recipient
     } do
+      # the standard error, whatever the flavour's config says: an instance can show its own screen in its place
+      restricted = [Bonfire.UI.Social.RestrictedContentLive]
+      previous = Bonfire.Common.Config.get(restricted, nil, :bonfire_ui_social)
+      on_exit(fn -> Bonfire.Common.Config.put(restricted, previous, :bonfire_ui_social) end)
+      Bonfire.Common.Config.put(restricted, [], :bonfire_ui_social)
+
       {:ok, op} =
         Messages.send(me, %{post_content: %{html_body: "between the two of us"}}, recipient)
 
