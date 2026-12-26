@@ -105,7 +105,12 @@ defmodule Bonfire.UI.Messages.MessagesFlowTest do
   end
 
   defp open_message_page(me, recipient, rejoined?),
-    do: MessagesLive.handle_params(username_params(recipient), "/messages/@x", mounted(me, rejoined?))
+    do:
+      MessagesLive.handle_params(
+        username_params(recipient),
+        "/messages/@x",
+        mounted(me, rejoined?)
+      )
 
   defp username_params(user), do: %{"username" => e(user, :character, :username, nil)}
 

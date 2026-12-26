@@ -66,8 +66,7 @@ defmodule Bonfire.UI.Messages.MessagesLive do
         search_term: nil,
         composing_new: false,
         # on a reconnect, opening the message again would replace the draft the browser sends back
-        composer_recovering?:
-          e(assigns(socket), :__context__, :socket_rejoined?, nil) == true,
+        composer_recovering?: e(assigns(socket), :__context__, :socket_rejoined?, nil) == true,
         selected_recipients: []
         # page_header_aside: [
         #   {Bonfire.UI.Messages.HeaderAsideDmLive,
