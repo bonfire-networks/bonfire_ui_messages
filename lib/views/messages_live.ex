@@ -65,6 +65,9 @@ defmodule Bonfire.UI.Messages.MessagesLive do
         filter_tab: filter_tab,
         search_term: nil,
         composing_new: false,
+        # on a reconnect, opening the message again would replace the draft the browser sends back
+        composer_recovering?:
+          e(assigns(socket), :__context__, :socket_rejoined?, nil) == true,
         selected_recipients: []
         # page_header_aside: [
         #   {Bonfire.UI.Messages.HeaderAsideDmLive,
@@ -119,11 +122,14 @@ defmodule Bonfire.UI.Messages.MessagesLive do
         _ ->
           # No existing thread - open composer via SmartInput
           user_circle = [{id(user), e(user, :character, :username, "")}]
-          LiveHandler.open_dm_composer(user_circle, socket)
+
+          if !assigns(socket)[:composer_recovering?],
+            do: LiveHandler.open_dm_composer(user_circle, socket)
 
           {:noreply,
            socket
            |> assign(
+             composer_recovering?: false,
              page: "messages",
              page_title:
                e(user, :profile, :name, nil) || e(user, :character, :username, l("Messages")),
@@ -174,6 +180,7 @@ defmodule Bonfire.UI.Messages.MessagesLive do
       :noreply,
       socket
       |> assign(
+        composer_recovering?: false,
         threads: threads,
         page_title: l("Direct Messages"),
         filter_tab: filter_tab,

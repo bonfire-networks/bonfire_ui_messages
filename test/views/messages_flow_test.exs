@@ -4,6 +4,7 @@ defmodule Bonfire.UI.Messages.MessagesFlowTest do
 
   alias Bonfire.Messages
   alias Bonfire.Social.Graph.Follows
+  alias Bonfire.UI.Messages.MessagesLive
 
   setup do
     account = fake_account!()
@@ -75,6 +76,54 @@ defmodule Bonfire.UI.Messages.MessagesFlowTest do
       |> visit("/messages/@#{username}")
       |> assert_path("/messages/@#{username}")
     end
+  end
+
+  # after a reconnect the browser gives the composer back what it held: opening the message again would replace that
+  describe "the message /messages/@username opens" do
+    test "is opened on a first visit, not when the page reconnects", %{
+      me: me,
+      recipient: recipient
+    } do
+      open_message_page(me, recipient, false)
+      assert_received {:assign_persistent_self, {:smart_input, _}}
+      assert_received {:assign_persistent_self, %{to_circles: _}}
+
+      open_message_page(me, recipient, true)
+      refute_received {:assign_persistent_self, _}
+    end
+
+    test "is opened when going to it from the messages list after a reconnect", %{
+      me: me,
+      recipient: recipient
+    } do
+      {:noreply, socket} =
+        me |> mounted(true) |> then(&MessagesLive.handle_params(%{}, "/messages", &1))
+
+      MessagesLive.handle_params(username_params(recipient), "/messages/@x", socket)
+      assert_received {:assign_persistent_self, {:smart_input, _}}
+    end
+  end
+
+  defp open_message_page(me, recipient, rejoined?),
+    do: MessagesLive.handle_params(username_params(recipient), "/messages/@x", mounted(me, rejoined?))
+
+  defp username_params(user), do: %{"username" => e(user, :character, :username, nil)}
+
+  # LiveViewTest can't reconnect (it always sends `_mounts: 0`), so the page's callbacks are called with what a reconnect gives them
+  defp mounted(me, rejoined?) do
+    socket = %Phoenix.LiveView.Socket{
+      assigns: %{
+        __changed__: %{},
+        __context__: %{
+          current_user: me,
+          socket_rejoined?: rejoined?,
+          persistent_child_pid: self()
+        }
+      }
+    }
+
+    {:ok, socket} = MessagesLive.mount(%{}, %{}, socket)
+    socket
   end
 
   describe "username route" do
